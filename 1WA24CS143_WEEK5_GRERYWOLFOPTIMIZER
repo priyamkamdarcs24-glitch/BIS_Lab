@@ -1,0 +1,53 @@
+import random
+
+N = 10
+MaxIter = 50
+lb = -10
+ub = 10
+
+def fitness(x):
+    return x**2
+
+wolves = [random.uniform(lb, ub) for _ in range(N)]
+
+wolves.sort(key=fitness)
+
+X_alpha = wolves[0]
+X_beta = wolves[1]
+X_delta = wolves[2]
+
+for t in range(MaxIter):
+
+    a = 2 - 2 * t / MaxIter
+
+    for i in range(N):
+
+        X = wolves[i]
+
+        A1 = 2 * a * random.random() - a
+        C1 = 2 * random.random()
+        D_alpha = abs(C1 * X_alpha - X)
+        X1 = X_alpha - A1 * D_alpha
+
+        A2 = 2 * a * random.random() - a
+        C2 = 2 * random.random()
+        D_beta = abs(C2 * X_beta - X)
+        X2 = X_beta - A2 * D_beta
+
+        A3 = 2 * a * random.random() - a
+        C3 = 2 * random.random()
+        D_delta = abs(C3 * X_delta - X)
+        X3 = X_delta - A3 * D_delta
+
+        wolves[i] = (X1 + X2 + X3) / 3
+
+        wolves[i] = max(lb, min(ub, wolves[i]))
+
+    wolves.sort(key=fitness)
+
+    X_alpha = wolves[0]
+    X_beta = wolves[1]
+    X_delta = wolves[2]
+
+print("Best solution:", X_alpha)
+print("Best fitness:", fitness(X_alpha))
