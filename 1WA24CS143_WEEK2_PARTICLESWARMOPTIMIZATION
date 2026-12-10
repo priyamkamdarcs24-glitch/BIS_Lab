@@ -1,0 +1,38 @@
+import random
+
+N = 5
+w = 0.5
+c1 = 1.5
+c2 = 1.5
+MaxIter = 50
+
+def fitness(x):
+    return x**2
+
+particles = [random.uniform(-10, 10) for _ in range(N)]
+velocities = [random.uniform(-1, 1) for _ in range(N)]
+
+pbest = particles.copy()
+gbest = min(pbest, key=fitness)
+
+for t in range(MaxIter):
+
+    for i in range(N):
+
+        r1 = random.random()
+        r2 = random.random()
+
+        velocities[i] = (w * velocities[i]
+                         + c1 * r1 * (pbest[i] - particles[i])
+                         + c2 * r2 * (gbest - particles[i]))
+
+        particles[i] = particles[i] + velocities[i]
+
+        if fitness(particles[i]) < fitness(pbest[i]):
+            pbest[i] = particles[i]
+
+        if fitness(pbest[i]) < fitness(gbest):
+            gbest = pbest[i]
+
+print("Best solution:", gbest)
+print("Best fitness:", fitness(gbest))
