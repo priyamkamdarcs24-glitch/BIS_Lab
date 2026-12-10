@@ -1,0 +1,43 @@
+import random
+
+R = 3
+C = 3
+MaxIter = 50
+
+def fitness(x):
+    return x**2
+
+grid = [[random.uniform(-10, 10) for j in range(C)] for i in range(R)]
+
+best = min([x for row in grid for x in row], key=fitness)
+
+for t in range(MaxIter):
+
+    newGrid = [row.copy() for row in grid]
+
+    for r in range(R):
+        for c in range(C):
+
+            # Four neighbors with wrap-around
+            neighbors = [
+                grid[(r - 1) % R][c],
+                grid[(r + 1) % R][c],
+                grid[r][(c - 1) % C],
+                grid[r][(c + 1) % C]
+            ]
+
+            x_nb = min(neighbors, key=fitness)
+
+            phi = random.random()
+
+            newGrid[r][c] = grid[r][c] + phi * (x_nb - grid[r][c])
+
+    grid = newGrid
+
+    for row in grid:
+        for x in row:
+            if fitness(x) < fitness(best):
+                best = x
+
+print("Best solution:", best)
+print("Best fitness:", fitness(best))
